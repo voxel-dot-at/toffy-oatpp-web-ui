@@ -33,3 +33,18 @@ npm run dev
 ```sh
 npm run build
 ```
+
+## API
+
+The HTTP contract this app assumes from the `toffy-oatpp` backend — endpoints,
+payload shapes, streaming semantics, error behaviour, and the places where the
+client and the server disagree — is documented in [docs/API.md](docs/API.md).
+
+## Dependencies
+
+`npm update` brings the declared ranges up to date. TypeScript stays pinned at
+`~5.9`: `vue-tsc` 3.x `require.resolve`s a `typescript/` subpath that TypeScript
+7 no longer exports (`ERR_PACKAGE_PATH_NOT_EXPORTED`), so TS 7 breaks
+`npm run type-check`. Vuetify 4, vue-router 5 and ky 2 are upgraded with
+`vue-tsc` type-check and `vite build` green; this repo has no browser test, so
+runtime behaviour under those majors is unverified here.
